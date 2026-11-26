@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.10.2",
+  "checkpoint_id": "01M8C9QKVYPZWE5VVG8NHKJR8H",
+  "session_id": "6ce35f76-a082-48ad-a416-13b38a1fcaa9",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-26T16:06:34.448224Z",
+  "branch": "master",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CURSOR.md",
+    "PROJECT.md",
+    "README.md"
+  ],
+  "agent": "Cursor",
+  "model": "default",
+  "turn_id": "37ec8049bdaa",
+  "compact_transcript_start": 0,
+  "initial_attribution": {
+    "calculated_at": "2026-11-26T16:06:34.440456Z",
+    "agent_lines": 167,
+    "agent_removed": 367,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 167,
+    "total_lines_changed": 534,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

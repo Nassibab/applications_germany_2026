@@ -1,0 +1,14 @@
+can you please sort the things so I would only cimiit and push the things that everone else would be able to use without givign up any personsla data. so fora ctiompel mnay of the folders are not needed for now. Just the one that are needed with a very short and on point read me. pls It shouldbe a prepare step before i push this to githubin the next step
+
+---
+
+so after u updated the gitignore and add some agent propmt to adjust the stuff that were adjusted to me for the person with their application - make it short and give the person a short to do. then push here: pls commit and push here: https://github.com/Nassibab/applications_germany_2026.git 
+git@github.com:Nassibab/applications_germany_2026.git
+
+---
+
+add the propmt to the readme pls with short explanation
+
+---
+
+combine cursor and claude.md etc. in one md and then one should point to the other as otherwise this does not ake a slot of sense
