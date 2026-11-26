@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cover Letter Pipeline</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Cover Letter Pipeline</div>
+    <div id="write-root" class="meta"></div>
+    <div id="run-status" class="run-status idle">idle</div>
+    <button id="btn-stop" class="btn btn-danger" disabled>Stop</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>Jobs</h2>
+        <input id="job-filter" type="search" placeholder="Filter jobs…" autocomplete="off">
+        <ul id="job-list" class="list"></ul>
+      </section>
+
+      <section>
+        <h2>Inbox runs</h2>
+        <ul id="inbox-list" class="list compact"></ul>
+      </section>
+
+      <section class="scraper-panel">
+        <h2>Scraper</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="mode-a">A URL</button>
+          <button class="tab" data-tab="mode-b">B Batch</button>
+          <button class="tab" data-tab="mode-c">C Search</button>
+          <button class="tab" data-tab="mode-stepstone">StepStone</button>
+          <button class="tab" data-tab="mode-d">D New</button>
+          <button class="tab" data-tab="promote">Promote</button>
+        </div>
+
+        <div id="mode-a" class="tab-panel active">
+          <label>LinkedIn job URL</label>
+          <input id="mode-a-url" type="text" placeholder="https://www.linkedin.com/jobs/view/…" autocomplete="off" spellcheck="false">
+          <p class="hint">Same as: python3 pipeline/run_agents.py --url '…'</p>
+          <label>CV/letter language
+            <select id="mode-a-language">
+              <option value="de">German</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label class="checkbox"><input id="mode-a-force" type="checkbox"> Force re-scrape</label>
+          <label class="checkbox"><input id="mode-a-until-cv" type="checkbox" checked> Auto through CV (01→04)</label>
+          <button id="btn-mode-a" class="btn btn-primary">Scrape + start pipeline</button>
+        </div>
+
+        <div id="mode-b" class="tab-panel">
+          <label>Job URLs (one per line)</label>
+          <textarea id="mode-b-urls" rows="6"></textarea>
+          <p class="hint">Writes scraper/links.txt, then: python3 scraper/scrape_linkedin.py</p>
+          <label class="checkbox"><input id="mode-b-visible" type="checkbox"> Visible browser</label>
+          <label class="checkbox"><input id="mode-b-force" type="checkbox"> Force re-scrape</label>
+          <button id="btn-mode-b" class="btn">Run Mode B scrape</button>
+        </div>
+
+        <div id="mode-c" class="tab-panel">
+          <label>LinkedIn search URL</label>
+          <input id="mode-c-url" type="text" placeholder="https://www.linkedin.com/jobs/search/?…" autocomplete="off" spellcheck="false">
+          <p class="hint">Leave empty to use scraper/search_url.txt</p>
+          <div class="row">
+            <label>Max jobs <input id="mode-c-jobs" type="number" min="1" placeholder="all"></label>
+            <label>Max pages <input id="mode-c-pages" type="number" min="1" placeholder="all"></label>
+          </div>
+          <label class="checkbox"><input id="mode-c-visible" type="checkbox"> Visible browser</label>
+          <button id="btn-mode-c" class="btn">Run Mode C search scrape</button>
+        </div>
+
+        <div id="mode-stepstone" class="tab-panel">
+          <label>StepStone search URL</label>
+          <input id="mode-stepstone-url" type="text" placeholder="https://www.stepstone.de/jobs/…" autocomplete="off" spellcheck="false">
+          <p class="hint">Leave empty to use scraper/stepstone_url.txt</p>
+          <div class="row">
+            <label>Max jobs <input id="mode-stepstone-jobs" type="number" min="1" placeholder="all"></label>
+            <label>Max pages <input id="mode-stepstone-pages" type="number" min="1" placeholder="all"></label>
+          </div>
+          <label class="checkbox"><input id="mode-stepstone-visible" type="checkbox" checked> Visible browser</label>
+          <button id="btn-mode-stepstone" class="btn">Run StepStone scrape</button>
+        </div>
+
+        <div id="mode-d" class="tab-panel">
+          <label>Company</label>
+          <input id="mode-d-company" type="text" placeholder="Brainlab">
+          <label>Job title</label>
+          <input id="mode-d-job" type="text" placeholder="Product Owner">
+          <button id="btn-mode-d" class="btn">Create application folder</button>
+        </div>
+
+        <div id="promote" class="tab-panel">
+          <p id="promote-hint" class="hint">Select an inbox run above, then pick jobs to promote.</p>
+          <ul id="promote-jobs" class="list promote-list"></ul>
+          <button id="btn-promote" class="btn" disabled>Promote selected</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="job-header">
+        <h2 id="selected-job-title">No job selected</h2>
+        <p id="selected-job-path" class="hint"></p>
+        <p id="selected-job-cost" class="job-cost hint hidden"></p>
+      </div>
+
+      <div id="step-rail" class="step-rail"></div>
+
+      <div class="pipeline-controls">
+        <label>Start from step
+          <select id="start-from">
+            <option value="01">01 Extract</option>
+            <option value="02">02 Research</option>
+            <option value="03">03 Select experience</option>
+            <option value="04">04 CV draft</option>
+            <option value="05">05 Letter</option>
+            <option value="06">06 PDF export</option>
+          </select>
+        </label>
+        <label>CV/letter language
+          <select id="output-language">
+            <option value="de">German</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <button id="btn-run-to-cv" class="btn btn-primary" disabled title="Extract → research → select → CV draft + Lebenslauf.docx (no confirms)">
+          Run to CV (01→04)
+        </button>
+        <button id="btn-run-pipeline" class="btn" disabled title="Interactive: confirm each step">
+          Run interactive
+        </button>
+      </div>
+      <p class="hint">You can start several jobs at once. Scrapers (Chrome) still run one at a time.</p>
+
+      <div id="active-runs" class="active-runs hidden">
+        <h3>Active runs</h3>
+        <ul id="active-runs-list" class="list compact"></ul>
+      </div>
+
+      <div id="action-panel" class="action-panel hidden">
+        <h3 id="action-title">Waiting for input</h3>
+        <p id="action-desc" class="hint"></p>
+        <div id="action-buttons" class="action-buttons"></div>
+        <div id="action-form" class="action-form hidden">
+          <textarea id="action-text" rows="5" placeholder="Enter feedback…"></textarea>
+          <button id="btn-action-submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-toolbar">
+          <span>Log</span>
+          <label class="checkbox"><input id="log-autoscroll" type="checkbox" checked> Auto-scroll</label>
+          <button id="btn-clear-log" class="btn btn-small">Clear</button>
+        </div>
+        <pre id="log-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

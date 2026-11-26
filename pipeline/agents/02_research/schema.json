@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_name",
+    "official_website",
+    "products_services",
+    "customers",
+    "industry",
+    "values_unique",
+    "working_style",
+    "recent_developments",
+    "why_apply_hooks",
+    "sources_used",
+    "confidence_notes"
+  ],
+  "properties": {
+    "company_name": { "type": "string" },
+    "official_website": { "type": "string" },
+    "products_services": { "type": "string" },
+    "customers": { "type": "string" },
+    "industry": { "type": "string" },
+    "values_unique": { "type": "string" },
+    "working_style": { "type": "string" },
+    "recent_developments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fact", "why_relevant", "source_url"],
+        "properties": {
+          "fact": { "type": "string" },
+          "why_relevant": { "type": "string" },
+          "source_url": { "type": "string" }
+        }
+      }
+    },
+    "why_apply_hooks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 4
+    },
+    "sources_used": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence_notes": { "type": "string" }
+  }
+}

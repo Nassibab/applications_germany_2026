@@ -1,0 +1,15 @@
+# StepStone search/list URL — one URL per run (comments and blank lines ignored).
+#
+#   cd own_project
+#   python3 scraper/scrape_stepstone.py
+#   python3 scraper/scrape_stepstone.py --visible
+#
+# Output (always): <root>/_inbox/stepstone_YYYYMMDD_HHMMSS/
+#   scraped_jobs.json, manifest.tsv, 001_Company-Title.txt …
+#
+# By default scrapes ALL pages until StepStone has no “next” page.
+# Optional caps: --max-pages 5   --max-jobs 20
+#
+# LinkedIn scrapers: scrape_linkedin.py / scrape_linkedin_search.py
+
+https://www.stepstone.de/jobs/vollzeit

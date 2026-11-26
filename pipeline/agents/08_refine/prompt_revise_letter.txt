@@ -1,0 +1,5 @@
+Revise the {{lang.name}} cover-letter JSON based only on the feedback below.
+
+Keep facts grounded in the experience bank and research already in this conversation.
+Do not invent metrics, employers, or company claims.
+Return ONLY the full updated JSON object (same keys as before).

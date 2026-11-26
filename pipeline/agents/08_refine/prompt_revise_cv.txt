@@ -1,0 +1,5 @@
+Revise the {{lang.name}} CV bullets based only on the feedback below.
+
+Keep facts grounded in the experience bank already in this conversation.
+Do not invent metrics, employers, titles, or outcomes.
+Return ONLY the full updated JSON object (same keys as before).

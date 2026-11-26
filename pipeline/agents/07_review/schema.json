@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "package_review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "inferred_hiring_manager_persona",
+    "overlap_and_contradictions",
+    "cv_ai_fit_score",
+    "cv_ai_fit_rationale",
+    "cv_human_fit_score",
+    "cv_human_fit_rationale",
+    "letter_recruiter_score",
+    "letter_recruiter_rationale",
+    "letter_hiring_manager_score",
+    "letter_hiring_manager_rationale",
+    "package_ai_match_score",
+    "package_human_match_score",
+    "interview_outlook",
+    "interview_outlook_rationale",
+    "highest_leverage_improvements",
+    "cv_improvements",
+    "cover_letter_improvements",
+    "notes"
+  ],
+  "properties": {
+    "inferred_hiring_manager_persona": {
+      "type": "string",
+      "minLength": 1
+    },
+    "overlap_and_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "where", "what", "fix"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "where": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cv_ai_fit_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "cv_ai_fit_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cv_human_fit_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "cv_human_fit_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "letter_recruiter_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "letter_recruiter_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "letter_hiring_manager_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "letter_hiring_manager_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_ai_match_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "package_human_match_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "interview_outlook": {
+      "type": "string",
+      "enum": ["likely_invite", "borderline", "unlikely"]
+    },
+    "interview_outlook_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "highest_leverage_improvements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cv_improvements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cover_letter_improvements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

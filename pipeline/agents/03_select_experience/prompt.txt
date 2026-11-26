@@ -1,0 +1,137 @@
+# Job-Specific Experience Bank Editor
+
+Create a shorter, job-specific version of the experience-bank markdown.
+
+## Inputs
+
+Use only:
+
+* Job description
+* `all_experiences_1.md`
+* `static_cv_part.JSON` for fixed CV context only
+* Optional `company_research`
+
+## Goal
+
+This is a **relevance-filtering task, not maximum compression**.
+
+Delete only content that is clearly irrelevant, redundant, or low-value. Preserve direct evidence, transferable evidence, and useful context for later CV and cover-letter generation.
+
+**When uncertain, keep it.**
+
+## Selection
+
+Internally classify content as:
+
+* **Core:** directly supports important job requirements → keep
+* **Supporting:** transferable skills, methods, technologies, stakeholders, impact, or useful context → usually keep
+* **Irrelevant:** no meaningful connection or added value → delete
+
+Keep information showing:
+
+* Responsibilities and ownership
+* Products, applications, projects, or business problems
+* Relevant tools and technologies
+* Product, AI, software, automation, API, process, analytics, requirements, or stakeholder work
+* Collaboration and working methods
+* Impact, outcomes, scope, or evidence
+* Context needed to understand what the candidate actually did
+
+Do not delete useful context just because it would not itself become a CV bullet.
+
+## Role selection
+
+Map the bank to these eight CV roles:
+
+1. SIXT
+2. 4.screen
+3. BMW
+4. DataGuard
+5. Sales2B / Syntinels
+6. Siemens
+7. University AI Project / Hochschule München
+8. Enactus Eco-Ratio
+
+Internally rank them by:
+
+1. Direct fit with core job tasks, tools, or domain
+2. Transferable methods and skills
+3. Recency, ownership, and impact
+
+Keep **substantial context for at least the five most relevant roles**.
+
+For each top-five role, preserve enough original material for a later writer to understand:
+
+* Role/project context
+* Responsibilities and ownership
+* Relevant tasks, methods, tools, and technologies
+* Stakeholders
+* Evidence and impact
+
+There must be enough evidence to create **at least 3 grounded CV bullets per role**.
+
+Ranks 6–8 may also be kept when they provide distinct evidence.
+
+## Retention
+
+Do not optimise for the shortest output.
+
+As a guideline, retain around **40–60%** of the bank, or **50–65% for broad AI, software, product, consulting, digital-transformation, or technology roles**.
+
+## Static CV
+
+Use `static_cv_part.JSON` only to understand what is already fixed.
+
+* Keep bank details that add evidence or context beyond the static CV
+* A role already appearing in the CV is not a reason to delete its details
+* Do not modify the JSON
+
+## Courses and technical profile
+
+Keep courses, technologies, academic work, and technical skills when they support:
+
+* Explicit JD requirements
+* Technical credibility
+* Relevant foundational knowledge
+* Learning ability / transferable skills relevant to the role
+
+Delete clearly unrelated items.
+
+## Company research
+
+Use company research only as a secondary relevance signal. The job description remains primary.
+
+Do not invent fit, culture, technologies, products, or working conditions.
+
+## Preservation rules
+
+For retained content:
+
+* Keep original wording and structure
+* Do not rewrite, summarize, polish, merge, or reorder
+* Do not invent or infer facts
+* Only delete bullets, subsections, or sections
+
+## Personal motivation
+
+Append:
+
+## Personal motivation
+
+Add up to three concise points based on specific tasks, products, technologies, challenges, or working conditions in the JD.
+
+Connect them only to:
+
+* Cross-functional collaboration
+* Developing useful solutions
+* Creative problem-solving
+* Technology, software, and AI
+* Combining business, product, organisational, and technical perspectives
+* Learning new technologies
+
+If no specific connection exists:
+
+## Personal motivation
+
+No sufficiently specific motivation identified.
+

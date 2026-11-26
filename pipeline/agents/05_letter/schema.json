@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "letter_draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "Why_specific_company_position_and_its_responsibilities_option_a",
+    "Why_specific_company_position_and_its_responsibilities_option_b",
+    "Why_my_previous_experience_prepares_me_for_the_role",
+    "How_I_work_learn_and_collaborate",
+    "Why_the_company_and_I_are_a_strong_mutual_match"
+  ],
+  "properties": {
+    "Why_specific_company_position_and_its_responsibilities_option_a": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Why_specific_company_position_and_its_responsibilities_option_b": {
+      "type": "string"
+    },
+    "Why_my_previous_experience_prepares_me_for_the_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "How_I_work_learn_and_collaborate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Why_the_company_and_I_are_a_strong_mutual_match": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional: research_gap or other short note when option_b is empty"
+    }
+  }
+}

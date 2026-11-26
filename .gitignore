@@ -1,0 +1,45 @@
+# Secrets & credentials
+.env
+.linkedin_profile/
+scraper/.linkedin_profile/
+scraper/.linkedin_profile_runs/
+scraper/.linkedin_profile.lock
+scraper/.linkedin_session_email
+scraper/scrape_errors.log
+scraper/scraped_registry.tsv
+scraper/scraped_registry.tsv.lock
+scraper/links.txt
+scraper/search_url.txt
+
+# Personal job data, Word masters, experience bank (add locally)
+Applications/**
+!Applications/.gitkeep
+bank/**
+!bank/.gitkeep
+pipeline/schemas/**
+!pipeline/schemas/.gitkeep
+pipeline/llm/prompts/**
+!pipeline/llm/prompts/.gitkeep
+
+# Runtime / local artifacts
+*.docx
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+output/
+usage_ledger.json
+**/history.jsonl
+*.log
+
+# Local editor / agent tooling (not needed to run the pipeline)
+.agents/
+.claude/
+.codex/
+.cursor/
+.entire/
+.qodo/
+agent/
+demoEntire/
+skills-lock.json
