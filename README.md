@@ -40,4 +40,4 @@ python3 scraper/new_application.py "Company" "Job Title"
 
 Optional UI: `python3 -m ui.server` → http://127.0.0.1:8765
 
-More detail: [`CURSOR.md`](CURSOR.md).
+Full map (modes, menus, architecture, storage): [`PROJECT.md`](PROJECT.md).

@@ -1,15 +1,5 @@
 # Agent instructions
 
-Read [`CURSOR.md`](CURSOR.md) for the map. Short rules:
+Full project map, architecture, and operating rules: **[`PROJECT.md`](PROJECT.md)**.
 
-1. **Home:** This folder is the project — scraper, pipeline, bank, Applications.
-2. **Deliverables:** Per job → `<root>/<Company>/<Job>/` (`root` = `/Volumes/S7/application` → `/Volumes/HD/application` → local `Applications/`) with `job_description.txt`, `Nassib Aboud - Anschreiben 2026.docx`, `Nassib Aboud - Lebenslauf 2026.docx`, plus matching PDFs after step 06. Legacy flat `Applications/<Company>-<Job>/` folders still work.
-3. **Scraper modes:** **A** `pipeline/run_agents.py --url …`. **B** `scraper/scrape_linkedin.py`. **C** `scraper/scrape_linkedin_search.py` → promote. **D** `scraper/new_application.py "Company" "Job"` → fill JD → pipeline. Paths: `S7/<Company>/<Job>`, `HD/<Company>/<Job>`, or `Applications/<Company>/<Job>`. LinkedIn scrapers clone `scraper/.linkedin_profile/` per run so several can run at once (LinkedIn may still rate-limit one account).
-4. **Storage:** Plan A `/Volumes/S7/application`, Plan B `/Volumes/HD/application`, worst case local `Applications/`. Templates stay local. Do not migrate old folders.
-5. **Language:** German to employers by default. Set a job to English (`--language en` or the UI dropdown) when the ad is in English. No translation stage. Master experience portfolio stays English under `Applications/template_application/`.
-6. **Fit:** If not a personal fit, stop — no letter/CV fill for that job. (Manual pre-filter; no fit agent.)
-7. **CV:** Skills/header static (`static_cv_part.JSON`); bullets dynamic per job via sole Claude writer (`04_cv_draft`) → `cv_bullets.json` → **auto** `Nassib Aboud - Lebenslauf 2026.docx`. Then terminal `after_cv_choice`: (1) OpenAI CV review (`07_review` / `prompt_cv.txt`, fresh chat) → optional Claude revise → re-render Word, (2) letter (`05_letter`), (3) re-render Lebenslauf Word from JSON, (4) own feedback → Claude revise → re-render Word, (5) regenerate → re-render Word, (j) jump to step 01–06, (q) quit. Menu loops until letter, jump, or quit. No PDF here.
-8. **Letter:** Single Claude writer (`05_letter`) → opener A/B/Both → final `letter.json` → **auto** `Nassib Aboud - Anschreiben 2026.docx` (+ Lebenslauf when bullets exist). Then `after_letter_choice`: re-render Word / OpenAI letter review / regenerate / own feedback / OpenAI package review / OpenAI CV review / jump to step / quit (refine/regen also re-render Word). After the letter menu, pipeline **step 06** exports **PDF only** from existing `.docx` via Microsoft Word (does not re-fill Word — edit first). After letter/CV/package review: important digest → paste curated feedback → choose CV / letter / both → `08_refine` continues the same Claude writer chat(s) → Word re-rendered from menus.
-9. **Review:** Always OpenAI (`OPENAI_REASONING_MODEL`), never Claude reviewing its own drafts. Three prompts under `07_review/`: `prompt_cv.txt`, `prompt_letter.txt`, `prompt.txt` (package = both singles + overlap/package scores). Each review is a fresh ChatGPT conversation. Refine never auto-sends the full review — you paste what matters.
-10. **Facts:** Only from the experience bank — do not invent. Per job: `all_experiences_1.md` (full copy) then selector writes `all_experiences_2.md`, `_3.md`, … CV + letter use the latest numbered file.
-11. **Secrets:** `.env` only; never commit keys
+Setup / first-run to-do: [`README.md`](README.md).
